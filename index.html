@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turtle Islands Web</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#22334b;--text:#edf4ff;--muted:#8fa3bd;--cyan:#54d6e8;--blue:#648cff;--green:#63d6aa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#18365b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}.shell{display:flex;min-height:100vh}.sidebar{width:246px;padding:26px 18px;border-right:1px solid var(--line);background:#0b1321;position:fixed;inset:0 auto 0 0}.brand{display:flex;align-items:center;gap:11px;margin:2px 8px 34px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#4ad8e7,#527bff);display:grid;place-items:center;color:#071322;font-size:21px;font-weight:900}.brand strong{display:block;letter-spacing:.08em;font-size:13px}.brand small{color:var(--muted);font-size:10px;letter-spacing:.13em}.nav-label{color:#62758f;font-size:10px;letter-spacing:.15em;font-weight:800;margin:22px 10px 9px}.nav a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:9px;color:#aabbd0;text-decoration:none;margin:3px 0}.nav a.active,.nav a:hover{background:#172942;color:white}.nav a.active{box-shadow:inset 2px 0 var(--cyan)}.nav .ico{width:18px;text-align:center;color:var(--cyan)}.sidebar-foot{position:absolute;bottom:22px;left:26px;color:#63758e;font-size:11px}.main{margin-left:246px;width:calc(100% - 246px);padding:28px 38px 60px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}.crumb{color:var(--muted);font-size:12px}.crumb b{color:#eaf3ff;font-weight:600}.top-right{display:flex;gap:10px;align-items:center}.status{border:1px solid #25465a;background:#102536;color:#8de7ed;border-radius:30px;padding:7px 11px;font-size:11px}.avatar{width:34px;height:34px;border-radius:50%;background:#233c5c;display:grid;place-items:center;font-weight:700}.hero{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:25px}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;line-height:1.1;margin:8px 0}.hero p{margin:0;color:var(--muted);max-width:620px}.date{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:9px 12px;border-radius:9px;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat,.panel{background:linear-gradient(145deg,#111e31,#0e1828);border:1px solid var(--line);border-radius:13px}.stat{padding:17px}.stat-head{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{color:var(--cyan)}.stat-value{font-size:25px;font-weight:750;letter-spacing:-.04em;margin:12px 0 2px}.stat-note{font-size:11px;color:#7187a3}.section-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 13px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.02em}.section-head span{font-size:11px;color:var(--muted)}.content-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}.panel{padding:18px}.panel-title{font-size:13px;font-weight:700}.panel-sub{font-size:11px;color:var(--muted);margin-top:3px}.map-placeholder{height:230px;margin-top:15px;border-radius:10px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 45%,#1d4661,#10253b 55%,#0c1929);display:grid;place-items:center}.map-placeholder:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:28px 28px}.map-art{font-size:68px;opacity:.55;filter:drop-shadow(0 0 18px #53d6e8)}.map-caption{position:absolute;bottom:12px;left:14px;font-size:10px;color:#9cb4cd;letter-spacing:.1em}.map-tag{position:absolute;top:13px;right:13px;background:#0c1b2bd9;border:1px solid #34536b;border-radius:6px;padding:5px 8px;font-size:10px;color:#a7eaf0}.country-list{display:grid;gap:10px;margin-top:15px}.country{display:flex;align-items:center;justify-content:space-between;padding:10px;border:1px solid #1f3047;border-radius:9px;background:#0e1929}.country-left{display:flex;align-items:center;gap:10px}.flag{width:31px;height:25px;border-radius:5px;background:linear-gradient(135deg,#264a73,#1b2b46);display:grid;place-items:center;font-size:15px}.country-name{font-size:12px;font-weight:650}.country-type{font-size:10px;color:var(--muted)}.country-arrow{color:#6d88a6}.timeline{margin-top:15px;display:grid;gap:13px}.event{display:grid;grid-template-columns:58px 1fr;gap:10px}.year{font-size:11px;color:var(--cyan);font-weight:700;padding-top:1px}.event strong{font-size:11px}.event p{font-size:10px;color:var(--muted);margin:2px 0 0}.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.empty-chart{height:132px;display:grid;place-items:center;color:#748aa5;font-size:11px;text-align:center;border:1px dashed #2a3d56;border-radius:9px;margin-top:14px;padding:15px}.search{width:220px;background:#0b1625;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px 11px;font-size:11px;outline:none}.search:focus{border-color:var(--cyan)}.country-directory{display:none;margin-top:16px}.country-directory.show{display:block}.directory-row{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid var(--line)}.directory-row:last-child{border:0}.directory-row button{background:#17324a;color:#9fe8ee;border:1px solid #28516a;border-radius:7px;padding:6px 10px;font-size:10px;cursor:pointer}.toast{position:fixed;right:22px;bottom:22px;background:#14283c;border:1px solid #2e5870;border-radius:10px;padding:12px 16px;color:#dffaff;font-size:12px;display:none;box-shadow:0 10px 40px #0008}.footer{color:#60738e;font-size:10px;margin-top:28px;border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:950px){.sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px);padding:24px}.grid{grid-template-columns:repeat(2,1fr)}.content-grid,.bottom-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.sidebar{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:13px}.shell{display:block}.brand{margin:0 5px 10px}.nav{display:flex;overflow:auto;gap:4px}.nav-label,.sidebar-foot{display:none}.nav a{white-space:nowrap;padding:8px;font-size:11px}.main{margin:0;width:100%;padding:22px 15px}.topbar{margin-bottom:24px}.hero{display:block}.date{display:inline-block;margin-top:15px}.grid{gap:9px}.stat{padding:13px}.stat-value{font-size:21px}.search{width:150px}}
+tbody tr:nth-child(even){background:#ffffff05}tbody td{padding:10px;border-bottom:1px solid #1d2b40}tbody td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}tbody tr:hover{background:#17304a}
+.rank-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0 12px}
+.rank-tab{background:#0b1726;border:1px solid #263b55;color:#a9bbd0;border-radius:8px;padding:8px 13px;font-size:11px;font-weight:650;cursor:pointer}
+.rank-tab:hover,.rank-tab.active{background:#17334a;border-color:#4bbdce;color:#baf7fa}
+.ranking-description{font-size:11px;color:#8fa3bd;margin:7px 0 13px}
+.ranking-table-wrap{overflow-x:auto}
+.ranking-table{width:100%;border-collapse:collapse;min-width:460px;font-size:12px}
+.ranking-table th{color:#849ab5;font-size:10px;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:11px;border-bottom:1px solid #2a3c54}
+.ranking-table th:nth-child(1),.ranking-table td:nth-child(1){width:58px}
+.ranking-table th:nth-child(n+3),.ranking-table td:nth-child(n+3){text-align:right}
+.ranking-table td{padding:11px;border-bottom:1px solid #1c2b40;font-variant-numeric:tabular-nums}
+.ranking-table tbody tr:nth-child(even){background:#ffffff05}
+.ranking-table tbody tr:hover{background:#17304a}
+.rank-number{color:#7f9bb8;font-weight:700}
+.rank-number.top{color:#67dbe7}
+.rank-country{font-weight:650}
+.rank-value{font-weight:700;color:#eaf5ff}
+.rank-sub{font-size:10px;color:#8297b1;margin-top:2px}
+.ranking-foot{font-size:10px;color:#7187a3;margin-top:13px;line-height:1.6}
+
+
+.map-studio{margin-top:22px}.map-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:16px 0}.map-field{display:flex;flex-direction:column;gap:5px;min-width:150px}.map-field label{font-size:11px;color:var(--muted);font-weight:700}.map-field select,.map-field input,.map-btn{background:#0b1525;border:1px solid #2a405e;color:var(--text);border-radius:9px;padding:9px 11px}.map-btn{cursor:pointer;font-weight:700}.map-btn.primary{background:#1a5267;border-color:#317b91}.map-btn.danger{border-color:#70404a;color:#ffb7c0}.map-workspace{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:14px}.map-stage{position:relative;min-height:410px;background:#081522;border:1px solid #2a405e;border-radius:14px;overflow:hidden}.map-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.82;pointer-events:none}.map-stage svg{position:relative;display:block;width:100%;height:100%;min-height:410px;touch-action:manipulation}.map-side{background:#0b1525;border:1px solid var(--line);border-radius:12px;padding:14px}.map-side h3{margin:0 0 9px;font-size:14px}.map-help{font-size:12px;color:var(--muted);line-height:1.55}.map-region-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #1c2b40;font-size:12px}.map-region-row button{background:transparent;border:0;color:#9db5d4;cursor:pointer}.map-status{font-size:12px;color:#8fa3bd;margin-top:9px}.map-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:10px}.map-note{padding:10px 12px;background:#101e31;border-radius:9px;color:#a9bad0;font-size:12px;margin-top:12px}@media(max-width:850px){.map-workspace{grid-template-columns:1fr}.map-side{order:2}.map-stage,.map-stage svg{min-height:320px}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">T</div><div><strong>TURTLE ISLANDS</strong><small>WORLD DATABASE</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <a class="active" href="#overview"><span class="ico">◈</span>Overview</a>
+    <a href="#countries" onclick="showDirectory()"><span class="ico">◎</span>Countries</a>
+    <a href="#rankings" onclick="notify('Rankings are ready for data.')"><span class="ico">↗</span>Rankings</a>
+    <a href="#history"><span class="ico">◷</span>History & timeline</a>
+    <a href="#maps"><span class="ico">⌖</span>World map studio</a>
+  </nav>
+  <div class="nav-label">DISCOVER</div>
+  <nav class="nav">
+    <a href="#compare" onclick="notify('Country comparison module: coming next.')"><span class="ico">⇄</span>Compare countries</a>
+    <a href="#about"><span class="ico">ⓘ</span>About the project</a>
+  </nav>
+  <div class="sidebar-foot">TURTLE ISLANDS WEB · ALPHA 0.1</div>
+</aside>
+<main class="main" id="overview">
+  <div class="topbar"><div class="crumb">Turtle Islands <span style="color:#526985">/</span> <b>Overview</b></div><div class="top-right"><span class="status">● FICTIONAL WORLD DATABASE</span><div class="avatar">T</div></div></div>
+  <section class="hero"><div><div class="eyebrow">THE WORLD, IN ONE PLACE</div><h1>Welcome to the<br><span style="color:#69dce8">Turtle Islands.</span></h1><p>Explore the nations, numbers, history, and geopolitical landscape of the Turtle Islands universe.</p></div><div class="date">DATABASE STATUS &nbsp;·&nbsp; ALPHA BUILD</div></section>
+  <section class="grid">
+    <div class="stat"><div class="stat-head">COUNTRIES <span class="stat-icon">◎</span></div><div class="stat-value">34</div><div class="stat-note">Modern-day sovereign countries</div></div>
+    <div class="stat"><div class="stat-head">TOTAL POPULATION <span class="stat-icon">♙</span></div><div class="stat-value">2.96B</div><div class="stat-note">Combined population · 2,957,970,725</div></div>
+    <div class="stat"><div class="stat-head">WORLD GDP <span class="stat-icon">◈</span></div><div class="stat-value">$89.606T</div><div class="stat-note">Combined nominal GDP</div></div>
+    <div class="stat"><div class="stat-head">ACTIVE MILITARY <span class="stat-icon">◷</span></div><div class="stat-value">15.564M</div><div class="stat-note">Combined personnel · 15,564,000</div></div>
+  </section>
+  <div class="section-head"><h2>Explore the world</h2><span>YOUR WORLD AT A GLANCE</span></div>
+  <section class="content-grid">
+    <div class="panel" id="maps"><div class="panel-title">World map</div><div class="panel-sub">A geographic overview of the Turtle Islands</div><div class="map-placeholder"><div class="map-art">◌</div><div class="map-tag">MAP MODULE · PLANNED</div><div class="map-caption">INTERACTIVE COUNTRY BORDERS WILL APPEAR HERE</div></div></div>
+    <div class="panel" id="countries"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="panel-title">Modern-day countries</div><div class="panel-sub">All 34 countries in the current world list</div></div><input class="search" id="search" placeholder="Search countries..." oninput="filterCountries()"></div><div class="country-list" id="countryList"><div class="country" data-name="Truda"><div class="country-left"><div class="flag">T</div><div><div class="country-name">Truda</div><div class="country-type">Population 149,832,000 · GDP $1.2T · Military 445K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Nobury"><div class="country-left"><div class="flag">N</div><div><div class="country-name">Nobury</div><div class="country-type">Population 43,654,000 · GDP $1.9T · Military 396K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Denale"><div class="country-left"><div class="flag">D</div><div><div class="country-name">Denale</div><div class="country-type">Population 102,674,380 · GDP $5.5T · Military 834K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Cold Desert"><div class="country-left"><div class="flag">C</div><div><div class="country-name">Cold Desert</div><div class="country-type">Population 496,385,293 · GDP $21T · Military 3858K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Delgado"><div class="country-left"><div class="flag">D</div><div><div class="country-name">Delgado</div><div class="country-type">Population 3,905,436 · GDP $489B · Military 156K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Turtle Island"><div class="country-left"><div class="flag">T</div><div><div class="country-name">Turtle Island</div><div class="country-type">Population 385,498,754 · GDP $17T · Military 2098K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Cold Land"><div class="country-left"><div class="flag">C</div><div><div class="country-name">Cold Land</div><div class="country-type">Population 389,534,834 · GDP $18T · Military 1375K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Alderstethain"><div class="country-left"><div class="flag">A</div><div><div class="country-name">Alderstethain</div><div class="country-type">Population 94,735,834 · GDP $2.3T · Military 290K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Great Grocs"><div class="country-left"><div class="flag">G</div><div><div class="country-name">Great Grocs</div><div class="country-type">Population 234,783,496 · GDP $6T · Military 435K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Twywell"><div class="country-left"><div class="flag">T</div><div><div class="country-name">Twywell</div><div class="country-type">Population 2,437,346 · GDP $389B · Military 52K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Paunqe Republic"><div class="country-left"><div class="flag">P</div><div><div class="country-name">Paunqe Republic</div><div class="country-type">Population 53,853,945 · GDP $1T · Military 102K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Paoque"><div class="country-left"><div class="flag">P</div><div><div class="country-name">Paoque</div><div class="country-type">Population 102,349,946 · GDP $1.5T · Military 483K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Hot Land"><div class="country-left"><div class="flag">H</div><div><div class="country-name">Hot Land</div><div class="country-type">Population 10,483,095 · GDP $385B · Military 103K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Uteca"><div class="country-left"><div class="flag">U</div><div><div class="country-name">Uteca</div><div class="country-type">Population 298,548,345 · GDP $943B · Military 963K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Serlaagna"><div class="country-left"><div class="flag">S</div><div><div class="country-name">Serlaagna</div><div class="country-type">Population 1,053,889 · GDP $294B · Military 35K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Grand Oldhight"><div class="country-left"><div class="flag">G</div><div><div class="country-name">Grand Oldhight</div><div class="country-type">Population 2,843,923 · GDP $103B · Military 94K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Rotttalstein"><div class="country-left"><div class="flag">R</div><div><div class="country-name">Rotttalstein</div><div class="country-type">Population 293,453 · GDP $53B · Military 23K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Falkwinkel"><div class="country-left"><div class="flag">F</div><div><div class="country-name">Falkwinkel</div><div class="country-type">Population 3,489,324 · GDP $103B · Military 59K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Gallestta"><div class="country-left"><div class="flag">G</div><div><div class="country-name">Gallestta</div><div class="country-type">Population 2,958,493 · GDP $249B · Military 40K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Domniizzi"><div class="country-left"><div class="flag">D</div><div><div class="country-name">Domniizzi</div><div class="country-type">Population 7,489,439 · GDP $1.4T · Military 122K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Radoanova"><div class="country-left"><div class="flag">R</div><div><div class="country-name">Radoanova</div><div class="country-type">Population 1,293,404 · GDP $612B · Military 39K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Northfoldhead"><div class="country-left"><div class="flag">N</div><div><div class="country-name">Northfoldhead</div><div class="country-type">Population 590,349 · GDP $193B · Military 43K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Greencoftprott"><div class="country-left"><div class="flag">G</div><div><div class="country-name">Greencoftprott</div><div class="country-type">Population 398,548 · GDP $34B · Military 12K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Schwarzfeld"><div class="country-left"><div class="flag">S</div><div><div class="country-name">Schwarzfeld</div><div class="country-type">Population 12,489,373 · GDP $1.2T · Military 24K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Winmoor"><div class="country-left"><div class="flag">W</div><div><div class="country-name">Winmoor</div><div class="country-type">Population 34,890,439 · GDP $785B · Military 190K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Soriinado"><div class="country-left"><div class="flag">S</div><div><div class="country-name">Soriinado</div><div class="country-type">Population 96,454,783 · GDP $2.1T · Military 130K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Alario"><div class="country-left"><div class="flag">A</div><div><div class="country-name">Alario</div><div class="country-type">Population 12,043,438 · GDP $894B · Military 343K</div></div></div><span class="country-arrow">→</span></div>
+<div class="country" data-name="Torreario"><div class="country-left"><div class="flag">T</div><div><div class="country-name">Torreario</div><div class="country-type">Population 72,137,433 · GDP $935B · Military 245K</div></div></div><span class="country-arrow">→</span><div class="country" data-name="Hawkfieldwich"><div class="country-left"><div class="flag">H</div><div><div class="country-name">Hawkfieldwich</div><div class="country-type">Population 52,940,943 · GDP $474B · Military 284K</div></div></div><span class="country-arrow">→</span></div><div class="country" data-name="Beckgrovepool"><div class="country-left"><div class="flag">B</div><div><div class="country-name">Beckgrovepool</div><div class="country-type">Population 39,089,453 · GDP $689B · Military 439K</div></div></div><span class="country-arrow">→</span></div><div class="country" data-name="Unterrath"><div class="country-left"><div class="flag">U</div><div><div class="country-name">Unterrath</div><div class="country-type">Population 134,593,445 · GDP $943B · Military 398K</div></div></div><span class="country-arrow">→</span></div><div class="country" data-name="Bluecrag"><div class="country-left"><div class="flag">B</div><div><div class="country-name">Bluecrag</div><div class="country-type">Population 87,435,323 · GDP $433B · Military 239K</div></div></div><span class="country-arrow">→</span></div><div class="country" data-name="Estagna"><div class="country-left"><div class="flag">E</div><div><div class="country-name">Estagna</div><div class="country-type">Population 23,904,324 · GDP $489B · Military 323K</div></div></div><span class="country-arrow">→</span></div><div class="country" data-name="Highahven"><div class="country-left"><div class="flag">H</div><div><div class="country-name">Highahven</div><div class="country-type">Population 2,904,245 · GDP $17B · Military 892K</div></div></div><span class="country-arrow">→</span></div></div></div><div class="country-directory" id="directory"><div class="panel-sub">Country directory · prototype entries</div><div id="directoryRows"></div></div></div>
+  </section>
+  <div class="section-head" id="national-statistics"><h2>National statistics</h2><span>ALL 34 MODERN-DAY COUNTRIES</span></div>
+<section class="panel" style="overflow-x:auto"><div class="panel-title">Country data table</div><div class="panel-sub">Population · nominal GDP · military personnel</div>
+<table style="width:100%;border-collapse:collapse;margin-top:14px;font-size:12px;min-width:560px">
+<thead><tr style="color:#8fa3bd;text-align:left"><th style="padding:10px;border-bottom:1px solid #22334b">Country</th><th style="padding:10px;text-align:right;border-bottom:1px solid #22334b">Population</th><th style="padding:10px;text-align:right;border-bottom:1px solid #22334b">GDP</th><th style="padding:10px;text-align:right;border-bottom:1px solid #22334b">Military</th></tr></thead>
+<tbody><tr><td>1. Truda</td><td>149,832,000</td><td>$1.2T</td><td>445K</td></tr><tr><td>2. Nobury</td><td>43,654,000</td><td>$1.9T</td><td>396K</td></tr><tr><td>3. Denale</td><td>102,674,380</td><td>$5.5T</td><td>834K</td></tr><tr><td>4. Cold Desert</td><td>496,385,293</td><td>$21T</td><td>3858K</td></tr><tr><td>5. Delgado</td><td>3,905,436</td><td>$489B</td><td>156K</td></tr><tr><td>6. Turtle Island</td><td>385,498,754</td><td>$17T</td><td>2098K</td></tr><tr><td>7. Cold Land</td><td>389,534,834</td><td>$18T</td><td>1375K</td></tr><tr><td>8. Alderstethain</td><td>94,735,834</td><td>$2.3T</td><td>290K</td></tr><tr><td>9. Great Grocs</td><td>234,783,496</td><td>$6T</td><td>435K</td></tr><tr><td>10. Twywell</td><td>2,437,346</td><td>$389B</td><td>52K</td></tr><tr><td>11. Paunqe Republic</td><td>53,853,945</td><td>$1T</td><td>102K</td></tr><tr><td>12. Paoque</td><td>102,349,946</td><td>$1.5T</td><td>483K</td></tr><tr><td>13. Hot Land</td><td>10,483,095</td><td>$385B</td><td>103K</td></tr><tr><td>14. Uteca</td><td>298,548,345</td><td>$943B</td><td>963K</td></tr><tr><td>15. Serlaagna</td><td>1,053,889</td><td>$294B</td><td>35K</td></tr><tr><td>16. Grand Oldhight</td><td>2,843,923</td><td>$103B</td><td>94K</td></tr><tr><td>17. Rotttalstein</td><td>293,453</td><td>$53B</td><td>23K</td></tr><tr><td>18. Falkwinkel</td><td>3,489,324</td><td>$103B</td><td>59K</td></tr><tr><td>19. Gallestta</td><td>2,958,493</td><td>$249B</td><td>40K</td></tr><tr><td>20. Domniizzi</td><td>7,489,439</td><td>$1.4T</td><td>122K</td></tr><tr><td>21. Radoanova</td><td>1,293,404</td><td>$612B</td><td>39K</td></tr><tr><td>22. Northfoldhead</td><td>590,349</td><td>$193B</td><td>43K</td></tr><tr><td>23. Greencoftprott</td><td>398,548</td><td>$34B</td><td>12K</td></tr><tr><td>24. Schwarzfeld</td><td>12,489,373</td><td>$1.2T</td><td>24K</td></tr><tr><td>25. Winmoor</td><td>34,890,439</td><td>$785B</td><td>190K</td></tr><tr><td>26. Soriinado</td><td>96,454,783</td><td>$2.1T</td><td>130K</td></tr><tr><td>27. Alario</td><td>12,043,438</td><td>$894B</td><td>343K</td></tr><tr><td>28. Torreario</td><td>72,137,433</td><td>$935B</td><td>245K</td><tr><td>29. Hawkfieldwich</td><td>52,940,943</td><td>$474B</td><td>284K</td></tr><tr><td>30. Beckgrovepool</td><td>39,089,453</td><td>$689B</td><td>439K</td></tr><tr><td>31. Unterrath</td><td>134,593,445</td><td>$943B</td><td>398K</td></tr><tr><td>32. Bluecrag</td><td>87,435,323</td><td>$433B</td><td>239K</td></tr><tr><td>33. Estagna</td><td>23,904,324</td><td>$489B</td><td>323K</td></tr><tr><td>34. Highahven</td><td>2,904,245</td><td>$17B</td><td>892K</td></tr></tr></tbody></table><div class="panel-sub" style="margin-top:12px">Military values are shown in thousands (K), as supplied. GDP values retain the supplied T/B notation.</div></section>
+
+  <div class="section-head" id="rankings"><h2>World rankings</h2><span>LIVE SORTING · 34 COUNTRIES</span></div>
+  <section class="panel" id="ranking-panel">
+    <div class="panel-title">National leaderboards</div>
+    <div class="panel-sub">Compare the world's countries by overall strength and individual statistics.</div>
+    <div class="rank-tabs" role="group" aria-label="Ranking category">
+      <button class="rank-tab active" data-rank="overall" onclick="setRanking('overall',this)">★ Overall</button>
+      <button class="rank-tab" data-rank="population" onclick="setRanking('population',this)">Population</button>
+      <button class="rank-tab" data-rank="gdp" onclick="setRanking('gdp',this)">GDP</button>
+      <button class="rank-tab" data-rank="military" onclick="setRanking('military',this)">Military</button>
+    </div>
+    <div class="ranking-description" id="rankingDescription">Overall ranking combines population, GDP, and military size with equal weighting. Each category contributes the same number of ranking points.</div>
+    <div class="ranking-table-wrap">
+      <table class="ranking-table">
+        <thead><tr><th>Rank</th><th>Country</th><th id="rankingMetricHead">Overall score</th><th id="rankingExtraHead">Category points</th></tr></thead>
+        <tbody id="rankingRows"></tbody>
+      </table>
+    </div>
+    <div class="ranking-foot">Overall score = sum of points from the population, GDP, and military rankings (28 points for 1st place down to 1 point for 28th). Equal weighting; based only on the three supplied statistics.</div>
+  </section>
+
+  <div class="footer" id="about">Turtle Islands Web is an independent fictional-world database. The modern-day country directory currently contains 28 countries; figures and historical records will be added from verified project data.</div>
+
+<section class="panel map-studio" id="maps">
+  <div class="panel-title">World map studio</div>
+  <div class="panel-sub">Build your Turtle Islands map directly in the website. Add an outline image, trace each country, then switch between political and statistical map views.</div>
+  <div class="map-toolbar">
+    <div class="map-field"><label for="mapMode">MAP TYPE</label><select id="mapMode" onchange="renderMap()"><option value="political">Political map</option><option value="population">Population map</option><option value="gdp">GDP map</option><option value="military">Military map</option></select></div>
+    <div class="map-field"><label for="mapCountry">COUNTRY TO DRAW</label><select id="mapCountry"></select></div>
+    <div class="map-field"><label for="mapBackground">REFERENCE MAP IMAGE</label><input id="mapBackground" type="file" accept="image/*" onchange="loadMapBackground(event)"></div>
+    <button class="map-btn primary" onclick="finishMapPolygon()">Finish country shape</button>
+    <button class="map-btn" onclick="undoMapPoint()">Undo point</button>
+    <button class="map-btn danger" onclick="deleteSelectedMapRegion()">Delete selected</button>
+  </div>
+  <div class="map-workspace"><div>
+    <div class="map-stage" id="mapStage"><img id="mapBackgroundImage" alt="" style="display:none">
+      <svg id="mapSvg" viewBox="0 0 1000 560" role="img" aria-label="Editable Turtle Islands map">
+        <defs><pattern id="mapGrid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#1c3045" stroke-width="1"/></pattern></defs>
+        <rect width="1000" height="560" fill="url(#mapGrid)"/><g id="mapRegionsLayer"></g><g id="mapDraftLayer"></g>
+      </svg>
+    </div>
+    <div class="map-legend" id="mapLegend">Political map: each country gets its own color.</div>
+    <div class="map-status" id="mapStatus">Upload your existing map as a reference, choose a country, and click around its borders to trace it.</div>
+  </div><aside class="map-side">
+    <h3>Map controls</h3>
+    <p class="map-help">1. Upload a screenshot/export of your world map as the reference image.<br>2. Choose a country.<br>3. Click around that country's outline.<br>4. Press <b>Finish country shape</b>.<br>5. Repeat for other countries.</p>
+    <div class="map-note">Country shapes are saved in this browser automatically. Export your map data for a backup or to move it to another device.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="map-btn" onclick="exportMapSvg()">Export map SVG</button><button class="map-btn" onclick="exportMapData()">Export map data</button>
+      <label class="map-btn" for="mapDataImport" style="cursor:pointer">Import map data</label><input id="mapDataImport" type="file" accept=".json,application/json" style="display:none" onchange="importMapData(event)">
+    </div>
+    <h3 style="margin-top:18px">Mapped countries</h3><div id="mapRegionList" class="map-help">No shapes created yet.</div>
+  </aside></div>
+</section>
+
+</main></div><div class="toast" id="toast"></div>
+<script>
+function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2400)}
+function filterCountries(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#countryList .country').forEach(c=>c.style.display=c.dataset.name.toLowerCase().includes(q)?'flex':'none')}
+function showDirectory(){const d=document.getElementById('directory');d.classList.add('show');document.getElementById('directoryRows').innerHTML=[...document.querySelectorAll('#countryList .country')].map(c=>`<div class="directory-row"><span>${c.dataset.name}</span><button onclick="notify('Profile for ${c.dataset.name} is a planned next step.')">Open profile</button></div>`).join('')}
+
+const rankingData = [
+{name:"Truda",population:149832000,gdp:1200,military:445},
+{name:"Nobury",population:43654000,gdp:1900,military:396},
+{name:"Denale",population:102674380,gdp:5500,military:834},
+{name:"Cold Desert",population:496385293,gdp:21000,military:3858},
+{name:"Delgado",population:3905436,gdp:489,military:156},
+{name:"Turtle Island",population:385498754,gdp:17000,military:2098},
+{name:"Cold Land",population:389534834,gdp:18000,military:1375},
+{name:"Alderstethain",population:94735834,gdp:2300,military:290},
+{name:"Great Grocs",population:234783496,gdp:6000,military:435},
+{name:"Twywell",population:2437346,gdp:389,military:52},
+{name:"Paunqe Republic",population:53853945,gdp:1000,military:102},
+{name:"Paoque",population:102349946,gdp:1500,military:483},
+{name:"Hot Land",population:10483095,gdp:385,military:103},
+{name:"Uteca",population:298548345,gdp:943,military:963},
+{name:"Serlaagna",population:1053889,gdp:294,military:35},
+{name:"Grand Oldhight",population:2843923,gdp:103,military:94},
+{name:"Rotttalstein",population:293453,gdp:53,military:23},
+{name:"Falkwinkel",population:3489324,gdp:103,military:59},
+{name:"Gallestta",population:2958493,gdp:249,military:40},
+{name:"Domniizzi",population:7489439,gdp:1400,military:122},
+{name:"Radoanova",population:1293404,gdp:612,military:39},
+{name:"Northfoldhead",population:590349,gdp:193,military:43},
+{name:"Greencoftprott",population:398548,gdp:34,military:12},
+{name:"Schwarzfeld",population:12489373,gdp:1200,military:24},
+{name:"Winmoor",population:34890439,gdp:785,military:190},
+{name:"Soriinado",population:96454783,gdp:2100,military:130},
+{name:"Alario",population:12043438,gdp:894,military:343},
+{name:"Torreario",population:72137433,gdp:935,military:245},
+{name:"Hawkfieldwich",population:52940943,gdp:474,military:284},
+{name:"Beckgrovepool",population:39089453,gdp:689,military:439},
+{name:"Unterrath",population:134593445,gdp:943,military:398},
+{name:"Bluecrag",population:87435323,gdp:433,military:239},
+{name:"Estagna",population:23904324,gdp:489,military:323},
+{name:"Highahven",population:2904245,gdp:17,military:892}
+];
+const rankPoints = {};
+["population","gdp","military"].forEach(metric=>{
+  [...rankingData].sort((a,b)=>b[metric]-a[metric]).forEach((country,index)=>{
+    rankPoints[country.name] ??= {};
+    rankPoints[country.name][metric] = rankingData.length-index;
+  });
+});
+rankingData.forEach(c=>c.overall=rankPoints[c.name].population+rankPoints[c.name].gdp+rankPoints[c.name].military);
+function fmtPopulation(n){return n.toLocaleString("en-US")}
+function fmtGDP(n){return n>=1000?"$"+(n/1000).toFixed(n%1000===0?0:1)+"T":"$"+n+"B"}
+function fmtMilitary(n){return n.toLocaleString("en-US")+"K"}
+function setRanking(metric,button){
+  document.querySelectorAll(".rank-tab").forEach(b=>b.classList.toggle("active",b.dataset.rank===metric));
+  const descriptions={
+    overall:"Overall ranking combines population, GDP, and military size with equal weighting. Each category contributes the same number of ranking points.",
+    population:"Countries ranked by total population, from largest to smallest.",
+    gdp:"Countries ranked by total nominal GDP, from highest to lowest.",
+    military:"Countries ranked by active military personnel, from largest to smallest."
+  };
+  document.getElementById("rankingDescription").textContent=descriptions[metric];
+  document.getElementById("rankingMetricHead").textContent=metric==="overall"?"Overall score":metric==="gdp"?"GDP (USD)":metric==="military"?"Military personnel":"Population";
+  document.getElementById("rankingExtraHead").textContent=metric==="overall"?"Population · GDP · Military points":"";
+  const sorted=[...rankingData].sort((a,b)=>b[metric]-a[metric]);
+  document.getElementById("rankingRows").innerHTML=sorted.map((c,i)=>{
+    let value=metric==="overall"?c.overall+" / 84":metric==="population"?fmtPopulation(c.population):metric==="gdp"?fmtGDP(c.gdp):fmtMilitary(c.military);
+    let extra=metric==="overall"?`${rankPoints[c.name].population} · ${rankPoints[c.name].gdp} · ${rankPoints[c.name].military}`:"";
+    return `<tr><td><span class="rank-number ${i<3?"top":""}">#${i+1}</span></td><td><span class="rank-country">${c.name}</span></td><td class="rank-value">${value}</td><td class="rank-sub">${extra}</td></tr>`;
+  }).join("");
+}
+setRanking("overall");
+
+
+// Turtle Islands Map Studio
+const mapPalette=["#4d9be8","#e28b55","#62b9a6","#a78be8","#d4b35e","#e16d91","#65a6bd","#8dbb68","#c47db5","#b6a06b","#5f83d5","#d07857"];
+let mapRegions=[];let mapDraft=[];let selectedMapRegion=-1;let mapBackgroundData="";
+try{mapRegions=JSON.parse(localStorage.getItem("tiw_map_regions")||"[]")}catch(e){mapRegions=[]}
+function mapCountryColor(name){const i=rankingData.findIndex(c=>c.name===name);return mapPalette[(i<0?0:i)%mapPalette.length]}
+function initMapStudio(){const select=document.getElementById("mapCountry");if(!select)return;select.innerHTML=rankingData.map(c=>`<option value="${c.name}">${c.name}</option>`).join("");const bg=localStorage.getItem("tiw_map_background");if(bg){mapBackgroundData=bg;const img=document.getElementById("mapBackgroundImage");img.src=bg;img.style.display="block"}renderMap()}
+function persistMap(){try{localStorage.setItem("tiw_map_regions",JSON.stringify(mapRegions))}catch(e){notify("Browser storage is full. Export your map data for backup.")}}
+function mapMetricColor(value,metric){const vals=rankingData.map(c=>c[metric]),min=Math.min(...vals),max=Math.max(...vals),t=max===min?0:(value-min)/(max-min),hue=metric==="population"?210:metric==="gdp"?145:5;return `hsl(${hue} ${Math.round(38+t*48)}% ${Math.round(20+t*35)}%)`}
+function renderMap(){
+ const layer=document.getElementById("mapRegionsLayer"),draft=document.getElementById("mapDraftLayer");if(!layer||!draft)return;
+ const mode=document.getElementById("mapMode").value;
+ layer.innerHTML=mapRegions.map((r,i)=>{const c=rankingData.find(x=>x.name===r.name),fill=mode==="political"?mapCountryColor(r.name):mapMetricColor(c?c[mode]:0,mode),pts=r.points.map(p=>p.join(",")).join(" "),active=i===selectedMapRegion,center=r.points.reduce((a,p)=>[a[0]+p[0]/r.points.length,a[1]+p[1]/r.points.length],[0,0]);return `<g><polygon points="${pts}" fill="${fill}" fill-opacity="${active?0.92:0.76}" stroke="${active?"#ffffff":"#b8d1e8"}" stroke-width="${active?4:2}" onclick="selectMapRegion(${i})"><title>${r.name}${c?` · Population ${fmtPopulation(c.population)} · GDP ${fmtGDP(c.gdp)} · Military ${fmtMilitary(c.military)}`:""}</title></polygon><text x="${center[0]}" y="${center[1]}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="17" font-weight="700" stroke="#07111d" stroke-width="3" paint-order="stroke">${r.name}</text></g>`}).join("");
+ draft.innerHTML=mapDraft.length?`<polyline points="${mapDraft.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/>${mapDraft.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#6ee7f2" stroke="#07111d" stroke-width="2"/>`).join("")}`:"";
+ document.getElementById("mapRegionList").innerHTML=mapRegions.length?mapRegions.map((r,i)=>`<div class="map-region-row"><span>${r.name}</span><button onclick="selectMapRegion(${i})">${i===selectedMapRegion?"Selected":"Select"}</button></div>`).join(""):"No shapes created yet.";
+ const labels={political:"Each country has a distinct color.",population:"Brighter shades represent larger populations.",gdp:"Brighter shades represent higher GDP.",military:"Brighter shades represent larger militaries."};document.getElementById("mapLegend").textContent=labels[mode];
+ document.getElementById("mapStatus").textContent=mapDraft.length?`Drawing ${document.getElementById("mapCountry").value}: ${mapDraft.length} points. Add border points, then finish the shape.`:`${mapRegions.length} country shape(s) saved. ${selectedMapRegion>=0?"Selected: "+mapRegions[selectedMapRegion].name+". ":""}Choose a country and click the map to start tracing.`;
+}
+document.addEventListener("DOMContentLoaded",()=>{const svg=document.getElementById("mapSvg");if(svg)svg.addEventListener("click",e=>{if(e.target.closest("polygon"))return;const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());mapDraft.push([Math.round(Math.max(0,Math.min(1000,p.x))),Math.round(Math.max(0,Math.min(560,p.y)))]);renderMap()});initMapStudio()});
+function finishMapPolygon(){if(mapDraft.length<3){notify("Add at least 3 points to make a country shape.");return}const name=document.getElementById("mapCountry").value;mapRegions.push({name,points:mapDraft});selectedMapRegion=mapRegions.length-1;mapDraft=[];persistMap();renderMap();notify(name+" shape saved.")}
+function undoMapPoint(){mapDraft.pop();renderMap()}
+function selectMapRegion(i){selectedMapRegion=i;document.getElementById("mapCountry").value=mapRegions[i].name;renderMap()}
+function deleteSelectedMapRegion(){if(selectedMapRegion<0){notify("Select a country shape first.");return}const name=mapRegions[selectedMapRegion].name;mapRegions.splice(selectedMapRegion,1);selectedMapRegion=-1;persistMap();renderMap();notify(name+" shape deleted.")}
+function loadMapBackground(event){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{mapBackgroundData=reader.result;const img=document.getElementById("mapBackgroundImage");img.src=mapBackgroundData;img.style.display="block";try{localStorage.setItem("tiw_map_background",mapBackgroundData)}catch(e){notify("Image is too large for browser storage. Use a smaller image.")}};reader.readAsDataURL(file)}
+function exportMapData(){const blob=new Blob([JSON.stringify({version:1,regions:mapRegions,background:mapBackgroundData},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="turtle-islands-map-data.json";a.click();URL.revokeObjectURL(a.href)}
+function importMapData(event){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!Array.isArray(data.regions))throw new Error("Invalid map data");mapRegions=data.regions;mapDraft=[];selectedMapRegion=-1;if(data.background){mapBackgroundData=data.background;document.getElementById("mapBackgroundImage").src=mapBackgroundData;document.getElementById("mapBackgroundImage").style.display="block";localStorage.setItem("tiw_map_background",mapBackgroundData)}persistMap();renderMap();notify("Map data imported.")}catch(e){notify("Could not read that map data file.")}};reader.readAsText(file)}
+function exportMapSvg(){const source=document.getElementById("mapSvg").cloneNode(true);source.setAttribute("xmlns","http://www.w3.org/2000/svg");const blob=new Blob([new XMLSerializer().serializeToString(source)],{type:"image/svg+xml"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="turtle-islands-map.svg";a.click();URL.revokeObjectURL(a.href)}
+
+</script>
+</body></html>
